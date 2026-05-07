@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamie Glam | Excellence de la Coiffure Afro à Lyon</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-dark: #aa8a2e;
+            --black: #0a0a0a;
+            --dark-grey: #1a1a1a;
+            --white: #ffffff;
+            --text-grey: #a0a0a0;
+            --transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold) var(--black);
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 3px;
+        }
+
+        p, li {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--black); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+        /* --- Reusable Components --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: var(--transition);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gold-text { color: var(--gold); }
+        .gold-bg { background: var(--gold); color: var(--black); }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 2000;
+            transition: var(--transition);
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+        }
+
+        nav.scrolled {
+            padding: 15px 60px;
+            background: rgba(10, 10, 10, 0.98);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li { margin-left: 40px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: 0.8rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-content { z-index: 10; padding: 0 20px; }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            margin-bottom: 10px;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .btn-luxury {
+            padding: 18px 45px;
+            border: 1px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-luxury:hover {
+            background: var(--gold);
+            color: var(--black);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+        /* --- Services Section --- */
+        .section { padding: 120px 8%; position: relative; }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-header h2 { font-size: 3rem; margin-bottom: 20px; text-transform: uppercase; }
+        .line { width: 80px; height: 1px; background: var(--gold); margin: 0 auto; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+        }
+
+        .service-card {
+            background: var(--dark-grey);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            position: relative;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-15px);
+        }
+
+        .service-img-wrapper {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .service-img-wrapper img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 1s ease;
+        }
+
+        .service-card:hover .service-img-wrapper img { transform: scale(1.1); }
+
+        .meches-overlay {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            background: rgba(10,10,10,0.9);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: var(--transition);
+            border-top: 1px solid var(--gold);
+        }
+
+        .service-card:hover .meches-overlay { transform: translateY(0); }
+
+        .service-info { padding: 30px; }
+        .service-title { font-size: 1.4rem; margin-bottom: 10px; color: var(--gold); }
+        .service-details { display: flex; justify-content: space-between; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px; }
+        .service-price { font-weight: 700; color: var(--white); }
+        .service-time { font-size: 0.9rem; color: var(--text-grey); }
+
+        /* --- Detailed Service List (Menu Style) --- */
+        .menu-section { background: #000; padding: 100px 10%; }
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; }
+        .menu-category h3 { color: var(--gold); margin-bottom: 30px; font-size: 1.8rem; border-bottom: 1px solid rgba(212, 175, 55, 0.3); padding-bottom: 10px; }
+        .menu-item { display: flex; justify-content: space-between; margin-bottom: 25px; align-items: baseline; }
+        .menu-item-name { font-size: 1.1rem; color: var(--white); flex-grow: 1; position: relative; }
+        .menu-item-name::after { content: ''; flex-grow: 1; border-bottom: 1px dotted rgba(255,255,255,0.2); margin: 0 15px; }
+        .menu-item-price { color: var(--gold); font-weight: 600; font-family: 'Montserrat'; }
+
+        /* --- Authentic Gallery --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-rows: 400px;
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            filter: grayscale(30%);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img { filter: grayscale(0%); transform: scale(1.05); }
+
+        /* --- Testimonials --- */
+        .testimonials { background: var(--dark-grey); text-align: center; }
+        .testimonial-slider { max-width: 800px; margin: 0 auto; padding: 40px 0; }
+        .testimonial-content { font-family: 'Cormorant Garamond'; font-style: italic; font-size: 2rem; margin-bottom: 30px; }
+        .testimonial-author { font-family: 'Cinzel'; letter-spacing: 2px; color: var(--gold); }
+
+        /* --- WhatsApp Floating --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 70px;
+            height: 70px;
+            background-color: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            z-index: 1000;
+            text-decoration: none;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .whatsapp-float:hover {
+            background: var(--gold);
+            color: var(--black);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        /* --- Contact Section --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+        }
+
+        .contact-info-item { margin-bottom: 40px; }
+        .contact-info-item h4 { color: var(--gold); margin-bottom: 10px; font-size: 1.2rem; }
+        
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 15px 0;
+            color: var(--white);
+            margin-bottom: 30px;
+            font-family: 'Cormorant Garamond';
+            font-size: 1.2rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus { border-bottom-color: var(--gold); }
+
+        /* --- Footer --- */
+        footer {
+            padding: 80px 10%;
+            background: #050505;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .footer-logo { font-size: 2.5rem; margin-bottom: 20px; display: block; }
+        .social-icons { margin: 40px 0; }
+        .social-icons a { color: var(--white); margin: 0 20px; font-size: 1.5rem; transition: var(--transition); }
+        .social-icons a:hover { color: var(--gold); }
+
+        /* --- Responsive --- */
+        @media (max-width: 1024px) {
+            .menu-grid, .contact-container { grid-template-columns: 1fr; gap: 50px; }
+            nav { padding: 20px 30px; }
+        }
+
+        .burger { display: none; cursor: pointer; font-size: 1.5rem; color: var(--gold); }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .burger { display: block; }
+            .hero h1 { font-size: 3rem; }
+            .section { padding: 80px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/33600000000" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">LAMIE GLAM</a>
+        <ul class="nav-links">
+            <li><a href="#hero">Accueil</a></li>
+            <li><a href="#services">Prestations</a></li>
+            <li><a href="#menu">Carte</a></li>
+            <li><a href="#gallery">Galerie</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="burger"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="reveal">L'Art de la Tresse</h1>
+            <p class="reveal">Excellence & Glamour à Lyon</p>
+            <a href="#services" class="btn-luxury reveal">Réserver votre session</a>
+        </div>
+    </section>
+
+    <!-- Featured Services -->
+    <section class="section" id="services">
+        <div class="section-header reveal">
+            <h2>Signatures Lamie Glam</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card reveal">
+                <div class="service-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Knotless Braids">
+                    <div class="meches-overlay">
+                        <h4>Mèches Recommandées</h4>
+                        <p>X-Pression Pre-stretched (4-5 paquets). Disponible en salon.</p>
+                    </div>
+                </div>
+                <div class="service-info">
+                    <div class="service-details">
+                        <span class="service-time"><i class="far fa-clock"></i> 5h - 7h</span>
+                        <span class="service-price">À partir de 120€</span>
+                    </div>
+                    <h3 class="service-title">Knotless Excellence</h3>
+                    <p>Des nattes sans nœuds pour une élégance absolue et une protection maximale de vos racines.</p>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card reveal">
+                <div class="service-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1632760128583-34b2f3c10bad?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Boho Braids">
+                    <div class="meches-overlay">
+                        <h4>Mèches Recommandées</h4>
+                        <p>Mèches naturelles bouclées + X-Pression pour la base.</p>
+                    </div>
+                </div>
+                <div class="service-info">
+                    <div class="service-details">
+                        <span class="service-time"><i class="far fa-clock"></i> 6h</span>
+                        <span class="service-price">À partir de 150€</span>
+                    </div>
+                    <h3 class="service-title">Boho Luxury</h3>
+                    <p>Le parfait mélange entre tresses et boucles vaporeuses pour un look "Goddess" irrésistible.</p>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card reveal">
+                <div class="service-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Stitch Braids">
+                    <div class="meches-overlay">
+                        <h4>Mèches Recommandées</h4>
+                        <p>2-3 paquets de Kanekalon Soft.</p>
+                    </div>
+                </div>
+                <div class="service-info">
+                    <div class="service-details">
+                        <span class="service-time"><i class="far fa-clock"></i> 2h - 3h</span>
+                        <span class="service-price">À partir de 70€</span>
+                    </div>
+                    <h3 class="service-title">Stitch Perfection</h3>
+                    <p>Un tracé géométrique d'une précision chirurgicale pour un style urbain et sophistiqué.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expanded Menu -->
+    <section class="menu-section" id="menu">
+        <div class="section-header reveal">
+            <h2>Carte Complète</h2>
+            <div class="line"></div>
+        </div>
+        
+        <div class="menu-grid reveal">
+            <div class="menu-category">
+                <h3>Tresses & Nattes</h3>
+                <div class="menu-item"><span class="menu-item-name">Box Braids (Medium)</span><span class="menu-item-price">90€</span></div>
+                <div class="menu-item"><span class="menu-item-name">Fulani Braids</span><span class="menu-item-price">110€</span></div>
+                <div class="menu-item"><span class="menu-item-name">Cornrows Simple (x6)</span><span class="menu-item-price">50€</span></div>
+                <div class="menu-item"><span class="menu-item-name">Lemonade Braids</span><span class="menu-item-price">95€</span></div>
+            </div>
+            <div class="menu-category">
+                <h3>Locs & Twists</h3>
+                <div class="menu-item"><span class="menu-item-name">Butterfly Locs</span><span class="menu-item-price">130€</span></div>
+                <div class="menu-item"><span class="menu-item-name">Soft Locs (Long)</span><span class="menu-item-price">140€</span></div>
+                <div class="menu-item"><span class="menu-item-name">Senegalese Twists</span><span class="menu-item-price">100€</span></div>
+                <div class="menu-item"><span class="menu-item-name">Passion Twists</span><span class="menu-item-price">115€</span></div>
+            </div>
+            <div class="menu-category">
+                <h3>Extensions & Perruques</h3>
+                <div class="menu-item"><span class="menu-item-name">Pose Perruque (Lace)</span><span class="menu-item-price">80€</span></div>
+                <div class="menu-item"><span class="menu-item-name">Tissage Ouvert</span><span class="menu-item-price">70€</span></div>
+                <div class="menu-item"><span class="menu-item-name">Crochet Braids</span><span class="menu-item-price">75€</span></div>
+            </div>
+            <div class="menu-category">
+                <h3>Soins & Extras</h3>
+                <div class="menu-item"><span class="menu-item-name">Dépose de tresses</span><span class="menu-item-price">30€</span></div>
+                <div class="menu-item"><span class="menu-item-name">Shampoing & Soin Profond</span><span class="menu-item-price">45€</span></div>
+                <div class="menu-item"><span class="menu-item-name">Coiffure Enfants (< 12 ans)</span><span class="menu-item-price">-20%</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section" id="gallery">
+        <div class="section-header reveal">
+            <h2>Galerie Privée</h2>
+            <div class="line"></div>
+        </div>
+        <div class="gallery-grid reveal">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1605497746444-11fa67713d27?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1617391654484-27947f99238e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1594465911224-34208453480a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1560869713-7d0a294308ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1610991140635-3466103135b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"></div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+        <div class="testimonial-slider reveal">
+            <div class="testimonial-content">
+                "Lamie n'est pas seulement une coiffeuse, c'est une artiste. Mes tresses tiennent des semaines et le soin apporté à mes cheveux est incomparable."
+            </div>
+            <div class="testimonial-author">NAOMI K. - LYON</div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+        <div class="contact-container">
+            <div class="reveal">
+                <h2 class="brand-font" style="font-size: 2.5rem; color: var(--gold);">Prendre Rang</h2>
+                <div class="line" style="margin: 20px 0;"></div>
+                <div class="contact-info-item">
+                    <h4>Salon Privé</h4>
+                    <p>Quartier de la Soie, Lyon</p>
+                </div>
+                <div class="contact-info-item">
+                    <h4>Horaires d'Exception</h4>
+                    <p>Mardi au Samedi : 09:00 — 20:00</p>
+                </div>
+                <div class="contact-info-item">
+                    <h4>Contact Direct</h4>
+                    <p>+33 6 00 00 00 00</p>
+                    <p>contact@lamieglam.fr</p>
+                </div>
+            </div>
+            <div class="contact-form reveal">
+                <form>
+                    <input type="text" placeholder="Votre Nom" required>
+                    <input type="email" placeholder="Votre Email" required>
+                    <input type="text" placeholder="Service Souhaité (ex: Knotless Medium)" required>
+                    <textarea placeholder="Date souhaitée et précisions..." rows="5"></textarea>
+                    <button type="submit" class="btn-luxury" style="width: 100%; cursor: pointer;">Envoyer la Demande</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <span class="logo footer-logo">LAMIE GLAM</span>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+        </div>
+        <p style="font-size: 0.9rem; letter-spacing: 2px;">© 2026 LAMIE GLAM LUXURY STUDIO. TOUS DROITS RÉSERVÉS.</p>
+    </footer>
+
+    <script>
+        // Scroll Reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            reveals.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < window.innerHeight - 100) el.classList.add('active');
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Navbar Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 100) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
